@@ -1,6 +1,5 @@
 package com.example.imcapp.composables.features.imc
 
-import android.widget.Toast
 import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -13,22 +12,25 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 
 /**
  * Menú principal del proyecto de clase.
  *
- * El botón «IMC Calculator» abre la calculadora y «TODO» muestra un aviso
- * («Próximamente») reservado para las siguientes apps del curso.
+ * El botón «IMC Calculator» abre la calculadora (UT3) y «Settings» abre la
+ * pantalla de ajustes con persistencia local (UT4, SettingApp).
  *
  * @param modifier modificador del [Scaffold] y de la columna de botones.
  * @param onIMCSelected se llama al pulsar «IMC Calculator».
+ * @param onSettingSelected se llama al pulsar «Settings».
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MenuScreen(modifier: Modifier = Modifier, onIMCSelected:() -> Unit) {
-    val context = LocalContext.current
+fun MenuScreen(
+    modifier: Modifier = Modifier,
+    onIMCSelected: () -> Unit,
+    onSettingSelected: () -> Unit
+) {
 
     Scaffold(modifier = modifier, topBar = {
         TopAppBar(title = {Text("Programación Multimedia y Dispositivos móviles App")} )
@@ -42,10 +44,11 @@ fun MenuScreen(modifier: Modifier = Modifier, onIMCSelected:() -> Unit) {
                 Text("IMC Calculator")
             }
             Spacer(modifier = Modifier.height(24.dp))
+            // 2º botón: SettingApp (UT4)
             Button(onClick = {
-                Toast.makeText(context, "Próximamente", Toast.LENGTH_SHORT).show()
+                onSettingSelected()
             }) {
-                Text("TODO")
+                Text("Settings")
             }
         }
     }

@@ -32,6 +32,15 @@ La app se ha hecho en clase siguiendo los apuntes de la profesora de PMDM (UT3, 
 *   **Calculadora:** Botón **CALCULAR** fijo abajo, scroll vertical y `rememberSaveable`, para que los datos no se pierdan al girar el móvil ni al volver del resultado.
 *   **Resultado:** Categoría en su color, IMC con un decimal, barra de escala de colores (15 a 40) con un marcador en el valor obtenido y texto explicativo según la categoría.
 
+### SettingApp (UT4): ajustes con persistencia local
+
+El segundo botón del menú, **Settings**, abre la pantalla de **Ajustes** de la *RA2-UT4. Tarea 1. 2.ª App: SettingsApp (Persistencia local)*, hecha siguiendo los módulos 8.1 a 8.6 de los apuntes. Los ajustes se guardan en una base de datos local con **DataStore Preferences**, así que siguen ahí al cerrar y volver a abrir la app:
+
+*   **Nickname:** campo de texto con botón *Guardar*; solo se escribe en la base de datos al guardar (variable temporal `usernameText` frente al valor guardado `username`).
+*   **Notificaciones, vibración y sonidos:** tres llamadas al composable reutilizable `SettingsSwitch(title, description, checked, onCheckedChange)`. Vibración y sonidos se desactivan si las notificaciones están apagadas.
+*   **Restablecer ajustes:** `OutlinedButton` que llama a `resetSetting()` y devuelve todo a sus valores por defecto.
+*   **Corrutinas:** las escrituras (`edit`) son funciones suspendidas y se lanzan con `rememberCoroutineScope().launch { }`; las lecturas son `Flow` recogidos con `collectAsState`.
+
 ### Galería
 
 | Menú | Calculadora | Resultado |
@@ -64,6 +73,7 @@ Práctica del módulo de **Programación Multimedia y Dispositivos Móviles (PMD
 | **Interfaz** | `Jetpack Compose` con `Material 3` |
 | **Navegación** | `Navigation 3` con `kotlinx.serialization` |
 | **Estado** | `rememberSaveable` |
+| **Persistencia** | `DataStore Preferences` (ajustes de la SettingApp) |
 | **Compilación** | `Gradle 9.6` · `AGP 9.4` |
 | **Plataforma** | `Android` (minSdk 24 · targetSdk 37) |
 | **Documentación** | `LaTeX` · `KDoc` con `Dokka` |
@@ -77,13 +87,16 @@ IMCApp/
 └── app/src/main/java/com/example/imcapp/
     ├── MainActivity.kt              # Única actividad: tema y navegación
     ├── core/
-    │   ├── Routes.kt                # Rutas de Navigation 3 (Menu, IMC, IMCResult)
+    │   ├── Routes.kt                # Rutas de Navigation 3 (Menu, IMC, IMCResult, Settings)
     │   └── AppNavigation.kt         # Pila de rutas y pantalla de cada una
     ├── composables/features/imc/
     │   ├── MenuScreen.kt            # Menú principal
     │   ├── IMCScreen.kt             # Calculadora y fórmula del IMC
     │   ├── IMCResultScreen.kt       # Resultado, categorías y barra de escala
     │   └── composables/             # GenderSelector, HeightSelector y CounterSelector
+    ├── composables/features/settings/
+    │   ├── SettingsDataStore.kt     # Base de datos de preferencias (DataStore) - UT4
+    │   └── SettingsScreen.kt        # Ajustes: nickname, SettingsSwitch y restablecer - UT4
     ├── composables/modulo1..4/      # Ejercicios de clase de la UT3 (no forman parte de la app)
     └── ui/theme/                    # Colores, tema y tipografía
 docs/

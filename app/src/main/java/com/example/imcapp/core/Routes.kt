@@ -20,3 +20,7 @@ data object IMC : NavKey
  */
 @Serializable
 data class IMCResult(val result: Double) : NavKey
+
+/** Ruta de los ajustes ([com.example.imcapp.composables.features.settings.SettingsScreen]). UT4. */
+@Serializable
+data object Settings : NavKey

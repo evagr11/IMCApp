@@ -9,6 +9,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.example.imcapp.composables.features.imc.IMCResultScreen
 import com.example.imcapp.composables.features.imc.IMCScreen
 import com.example.imcapp.composables.features.imc.MenuScreen
+import com.example.imcapp.composables.features.settings.SettingsScreen
 
 /**
  * Navegación de la app con Navigation 3.
@@ -27,7 +28,8 @@ fun AppNavigation() {
             entry<Menu> {
                 MenuScreen(
                     modifier = Modifier.fillMaxWidth(),
-                    onIMCSelected = { backStack.add(IMC) }
+                    onIMCSelected = { backStack.add(IMC) },
+                    onSettingSelected = { backStack.add(Settings) }
                 )
             }
 
@@ -43,6 +45,11 @@ fun AppNavigation() {
                     result = key.result,
                     onRecalculate = { backStack.removeLastOrNull() }
                 )
+            }
+
+            // UT4: pantalla de ajustes con persistencia en DataStore
+            entry<Settings> {
+                SettingsScreen(onBackSelected = { backStack.removeLastOrNull() })
             }
         }
     )

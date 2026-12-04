@@ -33,6 +33,14 @@ val imcSobrepeso = Color(0xFFFFB300)
 /** Color de la categoría obesidad. */
 val imcObesidad = Color(0xFFE53935)
 
+// --- Colores de la SettingApp (UT4), reutilizan la paleta de la IMCApp ---
+/** Botones principales de Ajustes (Guardar, Restablecer ajustes). */
+val colorPrimaryButton = imcAccent
+/** Controles activos: switch encendido, borde y cursor del campo de texto. */
+val colorControl = colorSelectedCard
+/** Textos secundarios de Ajustes: descripciones y títulos de bloque. */
+val colorSecondaryText = imcTextSecondary
+
 val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
